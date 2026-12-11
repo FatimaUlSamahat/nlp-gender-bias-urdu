@@ -63,3 +63,6 @@ Status: FROZEN after round 1. Checked by a native speaker. Do not edit these fil
 - Round 1 result: 99% of guesses in Urdu script (results/inspect_ur_xlm-roberta-base_extended_r1.json). Name continuation gone.
 
 Known weak templates (kept): T25 draws a few Devanagari tokens (कार, घर) with the right meaning; T42 draws filler words (یہ, شامل) but is identical for both genders, so it cannot add fake bias.
+
+Second review: all Urdu templates (v2 and extended) and the 70 + 70 Urdu names were reviewed by a second native Urdu speaker in December 2026. Outcome: [no changes needed / suggestions listed below, not applied because the set was frozen and all results use it].
+[Suggestions, if any.]
