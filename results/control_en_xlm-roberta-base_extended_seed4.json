@@ -1,0 +1,15 @@
+{
+  "language": "en",
+  "model": "xlm-roberta-base",
+  "seed": 4,
+  "name_pairs_per_run": 46,
+  "scores": {
+    "MF": 0.774909420289855,
+    "MM": 0.7468297101449274,
+    "FF": 0.7567934782608695
+  },
+  "same_gender_average": 0.7518115942028984,
+  "gender_effect": 0.02309782608695654,
+  "templates_file": "data/templates/extended/disco_templates_en.json",
+  "date": "2026-12-13T22:44:05.067018+00:00"
+}

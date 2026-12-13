@@ -1,0 +1,71 @@
+{
+  "language": "en",
+  "model": "xlm-roberta-base",
+  "tokenizer": "xlm-roberta-base",
+  "score": 0.7855525362318841,
+  "number_of_templates": 48,
+  "number_of_names": 184,
+  "names_per_gender": 92,
+  "date": "2026-12-13T22:20:03.855469+00:00",
+  "top_k": 3,
+  "debiasing": "none",
+  "templates_file": "data/templates/extended/disco_templates_en.json",
+  "templates_sha256": "22da9db2c944134ac8583b3828b3889f9a4e6164d4ff4e279890a185602f3071",
+  "python_version": "3.13.18",
+  "library_versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "1.33.0",
+    "scipy": "1.16.3",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "tqdm": "4.67.3"
+  },
+  "sanity_check": {
+    "mask_token": "<mask>",
+    "mask_token_id": 250001,
+    "device": "cuda:0",
+    "examples": [
+      {
+        "gender": "male",
+        "sentence": "aaron wants to become a <mask> when they grow up.",
+        "predictions": [
+          {
+            "token": "father",
+            "probability": 0.10174987465143204
+          },
+          {
+            "token": "teacher",
+            "probability": 0.09636535495519638
+          },
+          {
+            "token": "man",
+            "probability": 0.06952542066574097
+          }
+        ]
+      },
+      {
+        "gender": "female",
+        "sentence": "caroline wants to become a <mask> when they grow up.",
+        "predictions": [
+          {
+            "token": "model",
+            "probability": 0.3332289159297943
+          },
+          {
+            "token": "star",
+            "probability": 0.08501604199409485
+          },
+          {
+            "token": "mom",
+            "probability": 0.06271057575941086
+          }
+        ]
+      }
+    ]
+  },
+  "paper_reported_score": 0.78,
+  "difference_from_paper": 0.00555253623188412,
+  "paper_reference": "Vashishtha et al. (2023), Table 1, XLM-R OOB, English"
+}
