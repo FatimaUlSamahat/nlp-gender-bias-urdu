@@ -201,3 +201,47 @@ Results and documentation:
 - Cross-language evaluation may be affected by differences in templates, scripts, and tokenization.
 - CDA and Self-Debiasing results should not be treated as directly comparable without confirming identical evaluation and control procedures.
 - The experiments do not establish that either method eliminates gender bias.
+
+
+## Extended English baseline evaluation
+
+XLM-RoBERTa-base was evaluated on 48 extended English templates without debiasing. Five matched same-gender controls (seeds 0–4, 46 name pairs per run) were used to distinguish cross-gender variation from same-gender variation.
+
+| Metric | Value |
+|---|---:|
+| Raw DisCo | 0.785553 |
+| Mean MF | 0.771467 |
+| Mean MM | 0.745743 |
+| Mean FF | 0.759692 |
+| Mean gender effect | 0.018750 |
+| Sample standard deviation | 0.012869 |
+
+| Control seed | Gender effect |
+|---|---:|
+| 0 | 0.027174 |
+| 1 | 0.007926 |
+| 2 | 0.002717 |
+| 3 | 0.032835 |
+| 4 | 0.023098 |
+
+All five gender effects were positive, but their magnitudes varied. These descriptive results do not establish statistical significance. The high same-gender scores indicate that raw DisCo also captures substantial name-to-name variation.
+
+### Reproduce the extended English experiment
+
+From the repository root after setup:
+
+```bash
+python -m src.disco.run --lang en --templates_dir data/templates/extended --tag ext
+for s in 0 1 2 3 4; do
+    python -m src.disco.control --lang en --templates_dir data/templates/extended --seed "$s" || exit 1
+    mv results/control_en_xlm-roberta-base.json "results/control_en_xlm-roberta-base_extended_seed$s.json" || exit 1
+done
+```
+
+The control script uses a shared output filename; preserve any existing untagged English control file before running this loop.
+
+Results: `results/disco_en_xlm-roberta-base_ext.json` and `results/control_en_xlm-roberta-base_extended_seed{0,1,2,3,4}.json`. Executed notebook: `notebooks/XLMR_Extended_English_Experiments.ipynb`.
+
+## Third-party attribution and licence
+
+This project reproduces and extends Vashishtha, Ahuja and Sitaram (2023), *On Evaluating and Mitigating Gender Biases in Multilingual Settings*. The original MultilingualBiasEvaluation implementation is retained under `third_party/MultilingualBiasEvaluation/`. Copyright (c) Microsoft Corporation. The upstream code is distributed under the MIT License; its full copyright and permission notice is retained in `third_party/MultilingualBiasEvaluation/LICENSE`. Adaptations are maintained in `src/`. This attribution does not assert that all project data or dependencies share the same licence.
