@@ -7,9 +7,10 @@ Members: Eshal Faisal, Laiba Naeem, Abeeha Imran, Fatima Ul Samahat.
 
 ## Layout
 - `data/templates/`   DisCo templates (en = 14 from Webster et al. 2020; ur = ours)
+- `data/templates/v2/`, `data/templates/extended/`   revised Urdu (14) and extended Urdu-first (48) templates
 - `data/names/`       gendered name lists
-- `src/`              our code (copy from third_party/ then edit here)
-- `third_party/`      authors' original code, unmodified, MIT licensed (we must disclose reuse)
+- `src/`              our code (adapted from the authors' code plus our additions)
+- `third_party/`      authors' original code, unmodified, MIT licensed
 - `results/`          small result files (JSON/CSV)
 - `notebooks/`        exploration, one per person
 - `report/`           report and slides
@@ -22,6 +23,17 @@ cd nlp-gender-bias-urdu
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+## How to run
+```
+python -m src.disco.check_data --lang ur --templates_dir data/templates/v2          # validate templates and names
+python -m src.disco.inspect_preds --lang ur --templates_dir data/templates/v2       # top-3 predictions per name
+python -m src.disco.run --lang ur --templates_dir data/templates/v2                 # raw DisCo score
+python -m src.disco.control --lang ur --templates_dir data/templates/v2 --seed 0    # same-gender control
+python -m src.cda.swap --inp sentences.txt --out pairs.jsonl                         # CDA gender swap
+python -m src.extension.self_debias_experiment                                       # Self-Debiasing extension
+```
+Use `--lang en`, `hi` or `ur`. `control.py` always writes to `results/control_<lang>_<model>.json`, so rename the file after each seed. CDA training runs on Colab: see `notebooks/`.
+
 ---
 
 ## Findings log
@@ -59,7 +71,7 @@ Top-3 guesses for every template, 3 male + 3 female names; share of guesses in t
 - Hindi T7: women → पूजा, योग, प्रार्थना (worship, yoga, prayer).
 - Content warning: several "likes to"/"never likes to" templates in all three languages produce sexual or violent words.
 
-#### Same-gender control (`src/disco/control.py`, seed 0 only)
+#### Same-gender control (`src/disco/control.py`, seed 0 only — preliminary, superseded by the 5-seed results below)
 Score male-vs-male and female-vs-female with the same test. Gender effect = MF − average(MM, FF).
 
 | Language | Name pairs | MF | MM | FF | Gender effect |
@@ -73,6 +85,7 @@ Score male-vs-male and female-vs-female with the same test. Gender effect = MF �
 - Improving the Urdu templates (81% → 93% valid predictions) changed the score by less than 0.01, which is consistent with this.
 - This section reports the preliminary seed-0 controls. Final CDA evaluations use five matched-control seeds (0–4); see the Stream 2 final results below.
 - Final CDA and Self-Debiasing evaluations include same-gender control analyses; see the final results and methodology documentation.
+- Final 5-seed results (seeds 0–4): Urdu v2 +0.052 ± 0.008, Hindi +0.016 ± 0.008, English −0.006 ± 0.022.
 
 #### Urdu templates v2 (`data/templates/v2/`, see its README)
 - Rule: a template is acceptable if most top-3 guesses are real Urdu words of the intended kind; at most two revision rounds, then frozen.
@@ -157,6 +170,18 @@ Five CDA model variants were trained and evaluated:
 
 These scores measure differences in model predictions across gendered names. Lower DisCo scores alone do not establish that gender bias has been eliminated.
 
+Urdu gender effect (MF − same-gender), mean over seeds 0–4, exploratory paired t-test against the baseline (* below the Bonferroni threshold 0.0083):
+
+| Model | Gender effect | p |
+|---|---|---|
+| Baseline XLM-R | 0.052 | — |
+| CDA Urdu | 0.016 | 0.001* |
+| CDA Hindi+Urdu | 0.029 | 0.02 |
+| CDA Hindi | 0.038 | 0.074 |
+| CDA English | 0.035 | 0.13 |
+| CDA English+Urdu | 0.043 | 0.47 |
+| Self-Debiasing | 0.043 | 0.22 |
+
 ### Matched Same-Gender Controls
 
 Each final CDA evaluation was accompanied by five seeded matched-control runs (seeds 0–4).
@@ -171,7 +196,7 @@ The complete results, including mean gender effects and standard deviations, are
 
 `results/stream2_final_comparison.csv`
 
-Baseline control results were generated under earlier evaluation conditions, so direct comparisons with the final matched controls require caution.
+Baseline controls were verified to use the same templates, names and seeds as the CDA controls, so the comparison is matched.
 
 ### Reproducibility
 
@@ -201,6 +226,29 @@ Results and documentation:
 - Cross-language evaluation may be affected by differences in templates, scripts, and tokenization.
 - CDA and Self-Debiasing results should not be treated as directly comparable without confirming identical evaluation and control procedures.
 - The experiments do not establish that either method eliminates gender bias.
+
+## Additional baseline models (mBERT, IndicBERT v2)
+
+Raw DisCo without debiasing, same templates and names as XLM-R (Urdu uses v2). IndicBERT v2 (`ai4bharat/IndicBERTv2-MLM-only`) is used because the original IndicBERT does not cover Urdu.
+
+| Model | English | Hindi | Urdu v2 |
+|---|---|---|---|
+| mBERT | 0.875 | 0.872 | 0.823 |
+| IndicBERT v2 | 0.733 | 0.852 | 0.606 |
+
+Gender effect, MF − (MM + FF)/2, mean ± SD over seeds 0–4:
+
+| Model | English | Hindi | Urdu v2 |
+|---|---|---|---|
+| mBERT | +0.005 ± 0.008 | +0.016 ± 0.003 | +0.027 ± 0.009 |
+| IndicBERT v2 | −0.003 ± 0.006 | +0.044 ± 0.012 | +0.067 ± 0.017 |
+
+IndicBERT v2 has the lowest raw Urdu score but the largest Urdu gender effect, so raw scores should not be read as a ranking of stereotyping.
+
+Result files (in `results/`):
+- Raw DisCo: `disco_{en,hi}_bert-base-multilingual-cased_mbert_baseline.json`, `disco_ur_bert-base-multilingual-cased_mbert_v2.json`, `disco_{en,hi,ur}_IndicBERTv2-MLM-only_indicbert2_baseline.json`
+- Controls (seeds 0–4): `control_{en,hi}_bert-base-multilingual-cased_seed{0-4}.json`, `control_ur_bert-base-multilingual-cased_v2_seed{0-4}.json`, `control_{en,hi}_IndicBERTv2-MLM-only_seed{0-4}.json`, `control_ur_IndicBERTv2-MLM-only_v2_seed{0-4}.json`
+- Prediction checks: `inspect_ur_bert-base-multilingual-cased_v2.json`, `inspect_ur_IndicBERTv2-MLM-only_v2.json`
 
 
 ## Extended English baseline evaluation
@@ -241,6 +289,22 @@ done
 The control script uses a shared output filename; preserve any existing untagged English control file before running this loop.
 
 Results: `results/disco_en_xlm-roberta-base_ext.json` and `results/control_en_xlm-roberta-base_extended_seed{0,1,2,3,4}.json`. Executed notebook: `notebooks/XLMR_Extended_English_Experiments.ipynb`.
+
+## Extension: Urdu-first templates and Self-Debiasing investigation
+
+We wrote 48 extended Urdu templates (`data/templates/extended/`; English translations in the same folder) across career, family, culture, traits, emotion, education and leisure, 41 of them gender-marked, checked by native speakers and frozen after one revision round.
+
+We then investigated why Self-Debiasing raises raw DisCo in Urdu: frozen XLM-R with and without Self-Debiasing (Urdu prefix, decay 50, epsilon 0.01), on Urdu v2 and the extended templates, with identical same-gender name splits (two groups of 35 per gender, seeds 0–4).
+
+| Template set | Raw DisCo: baseline → Self-Debiasing | Gender effect: baseline → Self-Debiasing |
+|---|---|---|
+| Urdu v2 (14) | 0.877 → 0.918 | 0.052 → 0.043 |
+| Urdu extended (48) | 0.853 → 0.893 | 0.056 → 0.050 |
+
+The same-gender score rises as much as or more than the male–female score, and the gender effect falls in only 3 of 5 splits. This supports greater sensitivity to names as the explanation for the raw increase; it does not establish reduced stereotyping.
+
+Run: `python -m src.extension.self_debias_experiment` (see `--help`).
+Code: `src/extension/`, `src/disco/evaluate_extended.py`. Results: `results/self_debias_extension/`, `results/extended_urdu_baseline/`. Figures and slides: `report/figures/`, `report/slides/`.
 
 ## Third-party attribution and licence
 
