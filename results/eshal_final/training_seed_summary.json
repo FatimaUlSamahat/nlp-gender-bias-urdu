@@ -1,0 +1,22 @@
+[
+  {
+    "setup": "cda_ur",
+    "template_set": "v2",
+    "training_seeds": [
+      43,
+      44
+    ],
+    "mean_of_training_seed_means": 0.052959183673469336,
+    "sample_sd_across_training_seed_means": 0.020347358397408873
+  },
+  {
+    "setup": "cda_ur",
+    "template_set": "extended",
+    "training_seeds": [
+      43,
+      44
+    ],
+    "mean_of_training_seed_means": 0.13723214285714283,
+    "sample_sd_across_training_seed_means": 0.01595199226605366
+  }
+]

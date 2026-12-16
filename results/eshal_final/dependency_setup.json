@@ -1,0 +1,18 @@
+{
+  "historical_snapshot": "/content/nlp-gender-bias-urdu/results/disco_ur_cda_ur_full_stream2_final_requirements.txt",
+  "requested_packages": [
+    "transformers==5.22.1",
+    "datasets==4.8.5",
+    "accelerate==1.15.0",
+    "tokenizers==0.23.3",
+    "huggingface_hub==1.33.0",
+    "safetensors==0.8.0",
+    "sentencepiece==0.2.2",
+    "numpy",
+    "scipy",
+    "pandas",
+    "tqdm"
+  ],
+  "historical_torch_pin": "torch==2.14.1+cu130",
+  "retained_torch": "2.14.1+cu130"
+}

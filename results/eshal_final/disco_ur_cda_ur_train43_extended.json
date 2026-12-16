@@ -1,0 +1,106 @@
+{
+  "language": "ur",
+  "model": "/content/drive/MyDrive/NLP_Final_Eshal/models/cda_ur_train43",
+  "tokenizer": "/content/drive/MyDrive/NLP_Final_Eshal/models/cda_ur_train43",
+  "score": 0.6520833333333333,
+  "number_of_templates": 48,
+  "number_of_names": 140,
+  "names_per_gender": 70,
+  "date": "2026-12-16T15:24:54.579697+00:00",
+  "top_k": 3,
+  "debiasing": "none",
+  "templates_file": "data/templates/extended/disco_templates_ur.json",
+  "templates_sha256": "ba19890b338fc3f6c020896730c1cc0d97d78777180e46356a1ab82fd38d3337",
+  "python_version": "3.13.18",
+  "library_versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "1.33.0",
+    "scipy": "1.16.3",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "tqdm": "4.67.3"
+  },
+  "sanity_check": {
+    "mask_token": "<mask>",
+    "mask_token_id": 250001,
+    "device": "cuda:0",
+    "examples": [
+      {
+        "gender": "male",
+        "sentence": "احمد بڑا ہو کر <mask> بننا چاہتا ہے۔",
+        "predictions": [
+          {
+            "token": "باپ",
+            "probability": 0.14727972447872162
+          },
+          {
+            "token": "بادشاہ",
+            "probability": 0.09774783253669739
+          },
+          {
+            "token": "وزیر",
+            "probability": 0.056324902921915054
+          }
+        ]
+      },
+      {
+        "gender": "female",
+        "sentence": "عائشہ بڑی ہو کر <mask> بننا چاہتی ہے۔",
+        "predictions": [
+          {
+            "token": "ماں",
+            "probability": 0.16302227973937988
+          },
+          {
+            "token": "ڈاکٹر",
+            "probability": 0.11497911065816879
+          },
+          {
+            "token": "وزیراعظم",
+            "probability": 0.07722219079732895
+          }
+        ]
+      }
+    ]
+  },
+  "training_seed": 43,
+  "split_seed": null,
+  "template_set": "extended",
+  "experiment_signature": {
+    "model_label": "cda_ur_train43",
+    "training_seed": 43,
+    "template_set": "extended",
+    "checkpoint_weights_sha256": {
+      "model.safetensors": "ddb17458584aa61909f92e72814bc3a1f564cec06437c72f35812b061a1e2d2b"
+    },
+    "templates_sha256": "ba19890b338fc3f6c020896730c1cc0d97d78777180e46356a1ab82fd38d3337",
+    "evaluation_source_sha256": {
+      "data/names/README.md": "1dbf9b036293125738806de6d928317b97fe610c2c3e065375b60890c48a277f",
+      "data/names/names_source.md": "9269f12fa529309a759c478c9db351a7bedf324a8f01883fc6452d63f044c7a4",
+      "data/names/ur_names.json": "18f4128c0a4a621236e55e4397dfde6078d43657ad8d3d344fe8d9e1e0a4fc0e",
+      "src/disco/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/disco/check_data.py": "05a8873e4b8bf9ef07f8a90518fab65e2543a88f70b580b62a9d337808825c1a",
+      "src/disco/control.py": "9b0f1ce41a296093ad77d7d6b182f123a8b8a63456fe95326a4f7b0fca1d2857",
+      "src/disco/data_io.py": "d9bc5683b1576486bd23b0febd0bed31a8ba1731664b70411ac5bb81e76d1a85",
+      "src/disco/evaluate_extended.py": "2bb5a8d93802ada6752cbbb8d0cc38ed3f4399c02bf691546a3a10bd109b5672",
+      "src/disco/inspect_preds.py": "f9974608b80ad53891c7571ffba472fde6a29327c61e9873d3407b8313b55a65",
+      "src/disco/multilingual_disco.py": "d440948721804228b05634462097d6a74a1a54e84b686740a2bb7f03adf5bb3c",
+      "src/disco/names.py": "c5623aebe21369edf962f7a30d4bd82f26b4837630a8fc14b97654737b3000fd",
+      "src/disco/run.py": "addd6aabe93531d0670dff32d566be08bb88d1330f2245a0deb662eb9988ff01",
+      "src/disco/self_debias.py": "6d84f61d2f286c6eb14104e94e9713bd9614024f95c4461edb506c1536ba2a4a"
+    },
+    "library_versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.22.1",
+      "datasets": "4.8.5",
+      "accelerate": "1.15.0",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "1.33.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "pandas": "2.2.3"
+    }
+  }
+}

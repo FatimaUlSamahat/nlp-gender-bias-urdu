@@ -1,0 +1,50 @@
+[
+  {
+    "model": "cda_ur_train43",
+    "training_seed": 43,
+    "template_set": "extended",
+    "control_splits_completed": 5,
+    "all_five_splits_complete": true,
+    "raw_disco": 0.6520833333333333,
+    "mean_gender_effect": 0.12595238095238093,
+    "split_sample_sd": 0.00934163564171635,
+    "mean_MF": 0.6471428571428571,
+    "mean_same_gender": 0.5211904761904762
+  },
+  {
+    "model": "cda_ur_train43",
+    "training_seed": 43,
+    "template_set": "v2",
+    "control_splits_completed": 5,
+    "all_five_splits_complete": true,
+    "raw_disco": 0.6459183673469387,
+    "mean_gender_effect": 0.06734693877551019,
+    "split_sample_sd": 0.02598537056785066,
+    "mean_MF": 0.643673469387755,
+    "mean_same_gender": 0.5763265306122449
+  },
+  {
+    "model": "cda_ur_train44",
+    "training_seed": 44,
+    "template_set": "extended",
+    "control_splits_completed": 5,
+    "all_five_splits_complete": true,
+    "raw_disco": 0.7220238095238095,
+    "mean_gender_effect": 0.14851190476190473,
+    "split_sample_sd": 0.0068322858828863305,
+    "mean_MF": 0.7251190476190476,
+    "mean_same_gender": 0.5766071428571429
+  },
+  {
+    "model": "cda_ur_train44",
+    "training_seed": 44,
+    "template_set": "v2",
+    "control_splits_completed": 5,
+    "all_five_splits_complete": true,
+    "raw_disco": 0.5755102040816327,
+    "mean_gender_effect": 0.03857142857142848,
+    "split_sample_sd": 0.018486011235848435,
+    "mean_MF": 0.5979591836734692,
+    "mean_same_gender": 0.5593877551020408
+  }
+]

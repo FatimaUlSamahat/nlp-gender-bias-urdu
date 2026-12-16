@@ -1,0 +1,42 @@
+{
+  "total_pairs": 9972,
+  "training_pairs": 7840,
+  "failed_pair_ids": [
+    1788,
+    2143,
+    2825,
+    9206
+  ],
+  "identical_pairs_removed": 2128,
+  "source_data_sha256": {
+    "pairs_ur.jsonl": "701119e96304c4e5434a4c6d89239a682b4b1ba00010f7d8ceb6e45332bba6fd"
+  },
+  "filter_recipe": "stream2_cda_training_recovered.ipynb cell 5",
+  "training_sentences": 15680,
+  "ordered_sentences_sha256": "28f69129fa6f9cc4d9ba97661342507dcdf79db3da9309431b64e3541f9a64fe",
+  "base_model": "xlm-roberta-base",
+  "setup": "ur",
+  "training_seed": 43,
+  "max_steps": 500,
+  "batch_size": 4,
+  "gradient_accumulation_steps": 2,
+  "learning_rate": 2e-05,
+  "max_length": 128,
+  "mlm_probability": 0.15,
+  "fp16": true,
+  "library_versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1",
+    "datasets": "4.8.5",
+    "accelerate": "1.15.0",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "1.33.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "pandas": "2.2.3"
+  },
+  "gpu": "Tesla T4",
+  "base_revision": null,
+  "completed_steps": 500,
+  "date": "2026-12-16T14:45:53.668343+00:00"
+}
